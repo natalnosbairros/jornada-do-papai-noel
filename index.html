@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Jornada do Papai Noel — Natal nos Bairros 2026</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500..900;1,500..800&family=Nunito+Sans:wght@400;600;700;800&display=swap">
+<style>
+/* VOICE: festivo e caloroso, mas preciso como um placar de estádio de bairro
+   IDEA: o toldo de uma barraca de Natal, com o placar pendurado embaixo
+   PICTURE: a faixa de 21 bandeirolas, uma por bairro, que vão se acendendo
+   COLOUR and TYPE: vermelho do Natal nos Bairros, verde e creme; Alegreya + Nunito Sans
+   LAYOUT: cabeçalho vermelho com o placar, bandeirolas, depois a lista por semana */
+:root{color-scheme:light dark;--red:#A31916;--red2:#8C1512;--green:#4F7A2A;--green2:#7AA347;--cream:#FBF7DC;--gold:#F3E3A2;
+--bg:light-dark(#FBF7DC,#1F0C0B);--card:light-dark(#FFFDF2,#2E1311);--ink:light-dark(#3A2420,#F5EBDD);--soft:light-dark(#6B5048,#CDB8AE);--line:light-dark(#E6DBAA,#4A2622);--hd:light-dark(#A31916,#F3E3A2);--ok:light-dark(#3E6620,#A8D07A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Nunito Sans',Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Alegreya',Georgia,serif;font-weight:800;margin:0;line-height:1.05;text-wrap:balance}
+.top{background:var(--red);color:var(--cream);padding:0 max(5vw,16px) clamp(28px,4vw,48px)}
+.awn{display:block;width:calc(100% + 2*max(5vw,16px));margin:0 calc(-1*max(5vw,16px));height:auto}
+.wrap{max-width:1180px;margin:0 auto}
+.head{display:flex;gap:clamp(16px,3vw,36px);align-items:center;margin-top:20px}
+.head img{width:clamp(84px,12vw,132px);height:auto}
+.head h1{font-size:clamp(34px,5vw,52px);color:var(--cream)}
+.head p{margin:6px 0 0;color:#F7DCCF;font-size:16px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.stat{background:var(--red2);border-radius:14px;padding:18px 20px}
+.stat b{display:block;font-family:'Alegreya',Georgia,serif;font-size:clamp(40px,6vw,64px);line-height:1;color:var(--gold);white-space:nowrap}
+.stat span{display:block;margin-top:6px;font-size:16px;color:#F7DCCF}
+.stat.next b{font-size:clamp(26px,3.4vw,34px);line-height:1.1;white-space:normal;color:var(--cream)}
+.flags{display:grid;grid-template-columns:repeat(21,minmax(0,1fr));gap:4px;margin-top:26px}
+.flag{aspect-ratio:3/4;clip-path:polygon(0 0,100% 0,100% 72%,50% 100%,0 72%);background:#7A1311;position:relative}
+.flag.done{background:var(--green2)}.flag.now{background:var(--gold);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.flag.now{animation:none}}
+.flagcap{display:flex;justify-content:space-between;color:#F7DCCF;font-size:14px;margin-top:8px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.weeks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.week h2{font-size:28px;color:var(--hd);padding-bottom:10px;border-bottom:3px solid var(--hd);margin-bottom:14px}
+.night{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;display:grid;grid-template-columns:1fr auto;gap:2px 12px}
+.night h3{font-size:21px;color:var(--ink)}
+.night .when{font-size:14px;color:var(--soft)}
+.chip{grid-row:1/3;grid-column:2;align-self:start;font-size:13px;font-weight:800;border-radius:99px;padding:4px 10px;white-space:nowrap;background:var(--line);color:var(--soft)}
+.chip.done{background:var(--green);color:var(--cream)}.chip.now{background:var(--red);color:var(--cream)}.chip.today{background:var(--gold);color:#3A2420}
+.night .pub{grid-column:1/3;font-size:15px;color:var(--ok);font-weight:800;margin-top:4px}
+.night .note{grid-column:1/3;font-size:15px;color:var(--ink);margin-top:2px}
+.gal{padding-bottom:0}
+.galh{font-size:clamp(30px,4vw,40px);color:var(--hd)}
+.galh{margin-bottom:22px}
+.gscroll{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.gscroll::-webkit-scrollbar{display:none}
+.gscroll:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:12px}
+.gnight{flex:0 0 100%;scroll-snap-align:start;margin-bottom:0}
+.gcred{margin:10px 0 0;font-size:13px;color:var(--soft)}
+.gcred a{color:var(--hd);font-weight:700;text-decoration:none}
+.gcred a:hover{text-decoration:underline}
+.galnav{display:flex;gap:12px;align-items:center;justify-content:flex-end;margin-top:14px}
+.galnav[hidden]{display:none}
+.galnav span{font-size:14px;color:var(--soft);min-width:5.5em;text-align:center}
+.galnav button{width:44px;height:44px;border-radius:22px;border:0;background:var(--red);color:var(--cream);font-size:24px;cursor:pointer}
+.galnav button:disabled{opacity:.35;cursor:default}
+.galnav button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.gnight h3{font-size:24px;color:var(--ink);margin-bottom:12px}
+.gnight h3 span{font-family:'Nunito Sans',Arial,sans-serif;font-weight:600;font-size:16px;color:var(--soft)}
+.mosaic{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(110px,15vw,190px);gap:10px}
+.mosaic button{border:0;padding:0;margin:0;background:none;cursor:zoom-in;border-radius:12px;overflow:hidden;display:block;width:100%;height:100%}
+.mosaic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
+.mosaic button:hover img{transform:scale(1.03)}
+.mosaic button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.mosaic{position:relative}
+.reelbtn{position:absolute;left:14px;bottom:14px;z-index:2;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px 8px 10px;border-radius:999px;background:rgba(251,247,220,.94);color:#3A2420;font-weight:800;font-size:15px;text-decoration:none;box-shadow:0 6px 18px rgba(20,6,5,.35)}
+.reelbtn:hover{background:#FBF7DC}
+.reelbtn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.mosaic button:nth-child(1){grid-column:span 2;grid-row:span 2}
+.mosaic.n1 button:nth-child(1){grid-column:1/-1}
+.mosaic.n2 button{grid-column:span 2;grid-row:span 2}
+.mosaic.n3 button:nth-child(2),.mosaic.n3 button:nth-child(3){grid-column:span 2}
+.mosaic.n4 button:nth-child(2){grid-column:span 2}
+.empty{border:2px dashed var(--line);border-radius:14px;padding:36px;text-align:center;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){.mosaic img{transition:none}}
+@media(max-width:600px){.mosaic{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:120px}.mosaic.n4 button:nth-child(2){grid-column:span 2}}
+.thumbs{grid-column:1/3;display:flex;gap:6px;margin-top:8px}
+.thumbs button{border:0;padding:0;background:none;cursor:zoom-in}
+.thumbs img{width:64px;height:48px;object-fit:cover;border-radius:6px;display:block}
+dialog{border:0;padding:0;background:transparent;max-width:min(92vw,1100px)}
+dialog::backdrop{background:rgba(20,6,5,.85)}
+dialog figure{margin:0}dialog img{max-width:100%;max-height:80vh;display:block;border-radius:10px}
+dialog figcaption{color:#FBF7DC;margin-top:8px}
+#lbX{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:22px;border:0;background:#A31916;color:#FBF7DC;font-size:26px;cursor:pointer}
+.alb{padding-top:0}
+.albbox{border-top:1px solid var(--line);padding-top:20px;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:baseline;justify-content:space-between}
+.albbox p{margin:0;font-size:15px;color:var(--soft)}
+.albbox b{color:var(--ink)}
+.albbtn{font-size:15px;font-weight:700;color:var(--hd);text-decoration:none;white-space:nowrap;padding:10px 0}
+.albbtn:hover{text-decoration:underline}
+.albbtn:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+.foot{background:var(--red);padding:28px max(5vw,16px);color:#F7DCCF}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;justify-content:space-between}
+.foot img{height:auto;max-width:100%}
+.foot p{margin:0;font-size:14px;width:100%}
+@media(max-width:860px){.weeks{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.stats{grid-template-columns:minmax(0,1fr)}.flags{gap:2px}.flagcap span:nth-child(2){display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+<svg class="awn" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true" id="awn"></svg>
+<div class="wrap">
+<div class="head">
+<img src="logo.png" alt="Natal nos Bairros 2026">
+<div>
+<h1>A Jornada do Papai Noel</h1>
+<p id="upd">Acompanhe, noite a noite, por onde o Natal já passou</p>
+</div>
+</div>
+<div class="stats">
+<div class="stat"><b id="sBairros">0 de 21</b><span>bairros já receberam o Natal</span></div>
+<div class="stat"><b id="sPub">—</b><span id="sPubL">pessoas nas apresentações</span></div>
+<div class="stat next"><b id="sNext">Trindade</b><span id="sNextL">Próxima parada do trenó</span></div>
+</div>
+<div class="flags" id="flags" role="img" aria-label="Progresso das 21 apresentações"></div>
+<div class="flagcap"><span>1º/12 · Trindade</span><span>verde: realizada · amarelo: hoje</span><span>21/12 · Ribeirão da Ilha</span></div>
+</div>
+</header>
+<section class="band gal"><div class="wrap">
+<h2 class="galh">Fotos da jornada</h2>
+<div class="gscroll" id="strip" tabindex="0" aria-label="Fotos por noite, a mais recente primeiro"></div>
+<div class="galnav" id="galnav" hidden><button type="button" id="prev" aria-label="Noite mais recente">‹</button><span id="gpos"></span><button type="button" id="next" aria-label="Noite anterior">›</button></div>
+</div></section>
+<main class="band"><div class="wrap weeks" id="weeks"></div></main>
+<dialog id="lb"><figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure><button type="button" id="lbX" aria-label="Fechar">×</button></dialog>
+<section class="band alb"><div class="wrap albbox">
+<p><b>Materiais da jornada</b> · programação, artes oficiais e cards do Instagram, reunidos numa pasta.</p>
+<a class="albbtn" href="https://drive.google.com/drive/folders/13DlOjDUWIG0mXoc8KtDoThVCZkF5RIHA?usp=sharing" target="_blank" rel="noopener">Acessar a pasta →</a>
+</div></section>
+<footer class="foot"><div class="wrap">
+<img src="patrocinio.png" alt="Patrocínio: ENGIE, Casan, Koerich, Prefeitura de Florianópolis, Dimas 50 anos, DVA, O Boticário e Quantum Engenharia" width="520">
+<img src="realizacao.png" alt="Realização: Instituto Maratona Cultural, Ministério da Cultura e Governo do Brasil" width="400">
+<p>Projeto realizado pela Lei Rouanet. Os números de público são estimativas da produção.</p>
+</div></footer>
+<script>
+{
+/* ===== DADOS: atualizar a cada noite (publico = número estimado; destaque = uma frase; fotos = arquivos da pasta fotos/) ===== */
+const ATUALIZADO = "4/12";
+const CREDITO = "Maria Antônia Oliveira (@mariaantoniaoliveira)";
+const NOITES = [
+{s:1,d:"2026-12-01",h:"18:00",b:"Trindade",l:"Praça Santos Dumont",publico:2000,maisDe:true,pasta:"1mnNDdlVhwgx55YmbiYRGV3z95XW5C4nU",destaque:"",fotos:["trindade-1.jpg","trindade-2.jpg","trindade-3.jpg","trindade-4.jpg"]},
+{s:1,d:"2026-12-03",h:"19:00",b:"Coqueiros",l:"Parque de Coqueiros",publico:1400,reel:"1P0L9aZZaxtgXKp0o4zqdIDJ0DDqa68LT",destaque:"",pasta:"1--mMKq94Wt0icJqV10qtNtqM3iL2em4S",fotos:["coqueiros-1.jpg","coqueiros-2.jpg","coqueiros-3.jpg","coqueiros-4.jpg"]},
+{s:1,d:"2026-12-04",h:"19:00",b:"Cachoeira do Bom Jesus",l:"Serte · R. Leonel Pereira, 604",publico:null,destaque:"",fotos:[]},
+{s:1,d:"2026-12-05",h:"18:00",b:"Monte Serrat",l:"Praça da Caixa d'Água",publico:null,destaque:"",fotos:[]},
+{s:1,d:"2026-12-06",h:"18:00",b:"Vila Aparecida",l:"Arena de Esportes",publico:null,destaque:"",fotos:[]},
+{s:1,d:"2026-12-07",h:"19:00",b:"Santo Antônio de Lisboa",l:"Rua Cônego Serpa",publico:null,destaque:"Remarcada de 2/12 para 7/12 por causa da previsão de chuva.",fotos:[]},
+{s:2,d:"2026-12-08",h:"19:00",b:"Tapera",l:"Praça da Tapera",publico:null,destaque:"",fotos:[]},
+{s:2,d:"2026-12-09",h:"19:00",b:"Carianos",l:"Praça do Carianos",publico:null,destaque:"",fotos:[]},
+{s:2,d:"2026-12-10",h:"18:00",b:"Monte Cristo",l:"Praça Novo Horizonte",publico:null,destaque:"",fotos:[]},
+{s:2,d:"2026-12-11",h:"19:00",b:"Rio Tavares",l:"Centro Comunitário",publico:null,destaque:"",fotos:[]},
+{s:2,d:"2026-12-12",h:"10:00",b:"Costa da Lagoa",l:"",publico:null,destaque:"",fotos:[]},
+{s:2,d:"2026-12-12",h:"17:30",b:"Lagoa da Conceição",l:"Praça Bento Silvério",publico:null,destaque:"",fotos:[]},
+{s:2,d:"2026-12-13",h:"18:00",b:"Armação",l:"Av. Antônio Borges dos Santos",publico:null,destaque:"",fotos:[]},
+{s:3,d:"2026-12-15",h:"19:00",b:"Açores",l:"Associação dos Moradores",publico:null,destaque:"",fotos:[]},
+{s:3,d:"2026-12-16",h:"19:00",b:"Costeira do Pirajubaé",l:"Pista de Skate",publico:null,destaque:"",fotos:[]},
+{s:3,d:"2026-12-17",h:"18:00",b:"Rio Vermelho",l:"Praça Parque Vermelho",publico:null,destaque:"",fotos:[]},
+{s:3,d:"2026-12-18",h:"19:00",b:"Canasvieiras",l:"Praça Chico Camarão",publico:null,destaque:"",fotos:[]},
+{s:3,d:"2026-12-19",h:"18:00",b:"Ingleses",l:"Praça Charles Bento Pereira",publico:null,destaque:"",fotos:[]},
+{s:3,d:"2026-12-20",h:"15:00",b:"Agronômica",l:"Campo Club Sport Marítimo",publico:null,destaque:"",fotos:[]},
+{s:3,d:"2026-12-20",h:"17:00",b:"Jardim Atlântico",l:"Av. Juscelino Kubitschek",publico:null,destaque:"",fotos:[]},
+{s:3,d:"2026-12-21",h:"19:00",b:"Ribeirão da Ilha",l:"Praça Hermínio Silva",publico:null,destaque:"",fotos:[]}
+];
+/* ========================================================================================== */
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const DIAS=["dom","seg","ter","qua","qui","sex","sáb"];
+const fmtD=d=>{const [y,m,dd]=d.split("-").map(Number);const dt=new Date(Date.UTC(y,m-1,dd));return (dd===1?"1º":String(dd).padStart(2,"0"))+"/"+String(m).padStart(2,"0")+" · "+DIAS[dt.getUTCDay()]};
+const fmtH=h=>h.replace(":00","h").replace(":","h");
+const nf=new Intl.NumberFormat("pt-BR");
+function nowSP(){const p=Object.fromEntries(new Intl.DateTimeFormat("en-CA",{timeZone:"America/Sao_Paulo",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date()).map(x=>[x.type,x.value]));return {day:`${p.year}-${p.month}-${p.day}`,min:(+p.hour%24)*60+(+p.minute)}}
+const toMin=h=>{const [a,b]=h.split(":").map(Number);return a*60+b};
+function status(n,t){
+  if(n.publico!=null) return "done";
+  if(n.d<t.day) return "done";
+  if(n.d>t.day) return "soon";
+  const m=toMin(n.h);
+  if(t.min>=m+120) return "done";
+  if(t.min>=m) return "now";
+  return "today";
+}
+const LABEL={done:"Realizada",now:"Acontecendo agora",today:"Hoje",soon:"Em breve"};
+function render(){
+  const t=nowSP();
+  const st=NOITES.map(n=>status(n,t));
+  const done=st.filter(s=>s==="done").length;
+  const pub=NOITES.reduce((a,n)=>a+(Number(n.publico)||0),0);
+  document.getElementById("sBairros").textContent=done+" de 21";
+  const mais=NOITES.some(n=>n.maisDe&&n.publico!=null);
+  document.getElementById("sPub").textContent=pub?(mais?"+"+nf.format(pub):nf.format(pub)):"—";
+  document.getElementById("sPubL").textContent=pub?"pessoas nas apresentações":"público estimado: atualizado após cada noite";
+  const iNow=st.findIndex(s=>s==="now"||s==="today");
+  const iNext=iNow>=0?iNow:st.findIndex(s=>s==="soon");
+  if(iNext>=0){const n=NOITES[iNext];
+    document.getElementById("sNext").textContent=n.b;
+    document.getElementById("sNextL").textContent=(st[iNext]==="now"?"O trenó está aqui agora · ":st[iNext]==="today"?"O trenó chega hoje · ":"Próxima parada do trenó · ")+fmtD(n.d)+" · "+fmtH(n.h)+(n.l?" · "+n.l:"");
+  } else {document.getElementById("sNext").textContent="Jornada completa!";document.getElementById("sNextL").textContent="O Papai Noel passou pelos 21 bairros";}
+  document.getElementById("flags").innerHTML=NOITES.map((n,i)=>`<div class="flag ${st[i]==="done"?"done":(st[i]==="now"||st[i]==="today")?"now":""}" title="${esc(n.b)}"></div>`).join("");
+  document.getElementById("weeks").innerHTML=[1,2,3].map(s=>{
+    const titles={1:"Semana 1 · 1º a 7/12",2:"Semana 2 · 8 a 13/12",3:"Semana 3 · 15 a 21/12"};
+    const items=NOITES.map((n,i)=>({n,i})).filter(x=>x.n.s===s).map(({n,i})=>`<div class="night"><h3>${esc(n.b)}</h3><span class="chip ${st[i]}">${LABEL[st[i]]}</span><span class="when">${esc(fmtD(n.d))} · ${esc(fmtH(n.h))}${n.l?" · "+esc(n.l):""}</span>${n.destaque?`<span class="note">${esc(n.destaque)}</span>`:""}${(n.fotos||[]).length?`<span class="thumbs">${n.fotos.slice(0,4).map(f=>`<button type="button" data-f="${esc(f)}" data-c="${esc(n.b+" · "+fmtD(n.d))}"><img src="fotos/${esc(f)}" alt="Foto em ${esc(n.b)}" loading="lazy"></button>`).join("")}</span>`:""}</div>`).join("");
+    return `<section class="week"><h2>${titles[s]}</h2>${items}</section>`;
+  }).join("");
+  document.getElementById("upd").textContent="Acompanhe, noite a noite, por onde o Natal já passou"+(ATUALIZADO?" · atualizado em "+ATUALIZADO:"");
+}
+function gallery(){
+  const strip=document.getElementById("strip");
+  const nights=NOITES.filter(n=>(n.fotos||[]).length).reverse();
+  if(!nights.length){strip.innerHTML='<div class="empty">A primeira foto chega depois da abertura na Trindade, em 1º de dezembro.</div>';return;}
+  strip.innerHTML=nights.map(n=>{const fs=n.fotos;const cap=n.b+" · "+fmtD(n.d);
+    return `<section class="gnight"><h3>${esc(n.b)} <span>· ${esc(fmtD(n.d))}</span></h3><div class="mosaic n${Math.min(fs.length,4)}">${fs.map((f,i)=>`<button type="button" data-f="${esc(f)}" data-c="${esc(cap)}"><img src="fotos/${esc(f)}" alt="Foto ${i+1} em ${esc(n.b)}" loading="lazy"></button>`).join("")}${n.reel?`<a class="reelbtn" href="https://drive.google.com/file/d/${encodeURIComponent(n.reel)}/view" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#A31916"/><path d="M10 8l6 4-6 4z" fill="#FBF7DC"/></svg>Assistir ao reel</a>`:""}</div><p class="gcred">Fotos: ${esc(n.credito||CREDITO)}${n.pasta?` · <a href="https://drive.google.com/drive/folders/${encodeURIComponent(n.pasta)}" target="_blank" rel="noopener">Ver mais fotos desta noite</a>`:""}</p></section>`;}).join("");
+  setupNav(nights.length);
+}
+function setupNav(total){
+  const strip=document.getElementById("strip"),nav=document.getElementById("galnav"),pos=document.getElementById("gpos"),pv=document.getElementById("prev"),nx=document.getElementById("next");
+  if(total<2){nav.hidden=true;return;}
+  nav.hidden=false;
+  const idx=()=>Math.round(strip.scrollLeft/(strip.clientWidth+24));
+  const upd=()=>{const i=idx();pos.textContent=(i+1)+" de "+total;pv.disabled=i<=0;nx.disabled=i>=total-1;};
+  const go=d=>{const i=Math.max(0,Math.min(total-1,idx()+d));strip.children[i].scrollIntoView({behavior:"smooth",block:"nearest",inline:"start"});};
+  pv.onclick=()=>go(-1);nx.onclick=()=>go(1);
+  strip.onkeydown=e=>{if(e.key==="ArrowRight"){e.preventDefault();go(1)}if(e.key==="ArrowLeft"){e.preventDefault();go(-1)}};
+  strip.onscroll=()=>{clearTimeout(strip._t);strip._t=setTimeout(upd,80)};
+  upd();
+}
+const lb=document.getElementById("lb");
+document.addEventListener("click",e=>{const t=e.target.closest("[data-f]");if(!t)return;document.getElementById("lbImg").src="fotos/"+t.dataset.f;document.getElementById("lbImg").alt=t.dataset.c;document.getElementById("lbCap").textContent=t.dataset.c;try{lb.showModal()}catch(_){lb.setAttribute("open","")}});
+document.getElementById("lbX").addEventListener("click",()=>lb.close());
+lb.addEventListener("click",e=>{if(e.target===lb)lb.close()});
+gallery();
+const awn=document.getElementById("awn");
+awn.innerHTML=Array.from({length:12},(_,i)=>`<path d="M${i*100} 0 H${i*100+100} V12 A50 28 0 0 1 ${i*100} 12 Z" fill="${i%2?"#7AA347":"#FBF7DC"}"/>`).join("");
+render();
+const timer=setInterval(render,60000);
+}
+</script>
+</body>
+</html>
