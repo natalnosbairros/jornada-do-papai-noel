@@ -194,7 +194,7 @@ function render(){
   document.getElementById("sBairros").textContent=done+" de 21";
   const mais=NOITES.some(n=>n.maisDe&&n.publico!=null);
   document.getElementById("sPub").textContent=pub?(mais?"+"+nf.format(pub):nf.format(pub)):"—";
-  document.getElementById("sPubL").textContent=pub?"pessoas nas apresentações":"público estimado: atualizado após cada noite";
+  document.getElementById("sPubL").textContent=pub?"estimativa de pessoas nas apresentações":"público estimado: atualizado após cada noite";
   const iNow=st.findIndex(s=>s==="now"||s==="today");
   const iNext=iNow>=0?iNow:st.findIndex(s=>s==="soon");
   if(iNext>=0){const n=NOITES[iNext];
