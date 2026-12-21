@@ -121,7 +121,7 @@ dialog figcaption{color:#FBF7DC;margin-top:8px}
 <div class="stat next"><b id="sNext">Trindade</b><span id="sNextL">Próxima parada do trenó</span></div>
 </div>
 <div class="flags" id="flags" role="img" aria-label="Progresso das 21 apresentações"></div>
-<div class="flagcap"><span>1º/12 · Trindade</span><span>verde: realizada · amarelo: hoje</span><span>21/12 · Ribeirão da Ilha</span></div>
+<div class="flagcap"><span>1º/12 · Trindade</span><span>verde: realizada · amarelo: hoje</span><span>22/12 · Ingleses</span></div>
 </div>
 </header>
 <section class="band gal"><div class="wrap">
@@ -143,7 +143,7 @@ dialog figcaption{color:#FBF7DC;margin-top:8px}
 <script>
 {
 /* ===== DADOS: atualizar a cada noite (publico = número estimado; destaque = uma frase; fotos = arquivos da pasta fotos/) ===== */
-const ATUALIZADO = "18/12";
+const ATUALIZADO = "21/12";
 const CREDITO = "Maria Antônia Oliveira (@mariaantoniaoliveira)";
 const NOITES = [
 {s:1,d:"2026-12-01",h:"18:00",b:"Trindade",l:"Praça Santos Dumont",publico:2300,maisDe:true,pasta:"1mnNDdlVhwgx55YmbiYRGV3z95XW5C4nU",reel:"1NPqzGZWGhz8zrRd12QqH0E3UvTNN2GUt",destaque:"",fotos:["trindade-1.jpg","trindade-2.jpg","trindade-3.jpg","trindade-4.jpg"]},
@@ -162,11 +162,11 @@ const NOITES = [
 {s:3,d:"2026-12-15",h:"19:00",b:"Açores",l:"Associação dos Moradores",publico:900,destaque:"",credito:"@ricardofaion",pasta:"1duDqqBJeL7SV4liwD4Jw1zrkVy9VZg-S",fotos:["acores-1.jpg","acores-2.jpg","acores-3.jpg","acores-4.jpg"]},
 {s:3,d:"2026-12-16",h:"19:00",b:"Costeira do Pirajubaé",l:"Pista de Skate",publico:1400,destaque:"",pasta:"1zYkL5XM97bDXBDR9RFLsGtF-y0o-4tUV",fotos:["costeira-1.jpg","costeira-2.jpg","costeira-3.jpg","costeira-4.jpg"]},
 {s:3,d:"2026-12-17",h:"18:00",b:"Rio Vermelho",l:"Praça Parque Vermelho",publico:1150,destaque:"",pasta:"1Pb4S7Wnn6UqthEErsbFiGQcNEZ8oWi8u",reel:"1xxABe0ObVT6su3RWQmkTQON9-9BcRcnV",fotos:["riovermelho-1.jpg","riovermelho-2.jpg","riovermelho-3.jpg","riovermelho-4.jpg"]},
-{s:3,d:"2026-12-18",h:"19:00",b:"Canasvieiras",l:"Praça Chico Camarão",publico:null,destaque:"",fotos:[]},
-{s:3,d:"2026-12-19",h:"18:00",b:"Ingleses",l:"Praça Charles Bento Pereira",publico:null,destaque:"",fotos:[]},
+{s:3,d:"2026-12-18",h:"19:00",b:"Canasvieiras",l:"Praça Chico Camarão",publico:1600,destaque:"",pasta:"1mMp9akmFhs21hGrrRk9hSg4tMubbPS_4",reel:"1XEQ5EatLEH1PQ2Q3pOVmVDU6S5Evj2Uc",fotos:["canasvieiras-1.jpg","canasvieiras-2.jpg","canasvieiras-3.jpg","canasvieiras-4.jpg"]},
 {s:3,d:"2026-12-20",h:"15:00",b:"Agronômica",l:"Campo Club Sport Marítimo",publico:null,destaque:"",fotos:[]},
 {s:3,d:"2026-12-20",h:"17:00",b:"Jardim Atlântico",l:"Av. Juscelino Kubitschek",publico:null,destaque:"",fotos:[]},
-{s:3,d:"2026-12-21",h:"19:00",b:"Ribeirão da Ilha",l:"Praça Hermínio Silva",publico:null,destaque:"",fotos:[]}
+{s:3,d:"2026-12-21",h:"19:00",b:"Ribeirão da Ilha",l:"Praça Hermínio Silva",publico:null,destaque:"",fotos:[]},
+{s:3,d:"2026-12-22",h:"18:00",b:"Ingleses",l:"Praça Charles Bento Pereira",publico:null,destaque:"Remarcada de 19/12 para 22/12.",fotos:[]}
 ];
 /* ========================================================================================== */
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -203,7 +203,7 @@ function render(){
   } else {document.getElementById("sNext").textContent="Jornada completa!";document.getElementById("sNextL").textContent="O Papai Noel passou pelos 21 bairros";}
   document.getElementById("flags").innerHTML=NOITES.map((n,i)=>`<div class="flag ${st[i]==="done"?"done":(st[i]==="now"||st[i]==="today")?"now":""}" title="${esc(n.b)}"></div>`).join("");
   document.getElementById("weeks").innerHTML=[1,2,3].map(s=>{
-    const titles={1:"Semana 1 · 1º a 7/12",2:"Semana 2 · 8 a 13/12",3:"Semana 3 · 15 a 21/12"};
+    const titles={1:"Semana 1 · 1º a 7/12",2:"Semana 2 · 8 a 13/12",3:"Semana 3 · 15 a 22/12"};
     const items=NOITES.map((n,i)=>({n,i})).filter(x=>x.n.s===s).map(({n,i})=>`<div class="night"><h3>${esc(n.b)}</h3><span class="chip ${st[i]}">${LABEL[st[i]]}</span><span class="when">${esc(fmtD(n.d))} · ${esc(fmtH(n.h))}${n.l?" · "+esc(n.l):""}</span>${n.destaque?`<span class="note">${esc(n.destaque)}</span>`:""}${(n.fotos||[]).length?`<span class="thumbs">${n.fotos.slice(0,4).map(f=>`<button type="button" data-f="${esc(f)}" data-c="${esc(n.b+" · "+fmtD(n.d))}"><img src="fotos/${esc(f)}" alt="Foto em ${esc(n.b)}" loading="lazy"></button>`).join("")}</span>`:""}${n.publico?`<span class="pub">Público estimado: ${n.maisDe?"mais de ":""}${n.publico.toLocaleString("pt-BR")} pessoas</span>`:""}</div>`).join("");
     return `<section class="week"><h2>${titles[s]}</h2>${items}</section>`;
   }).join("");
